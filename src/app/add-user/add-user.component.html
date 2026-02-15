@@ -1,0 +1,48 @@
+<div class="category-list-container">
+    <div class="header">
+        <h2>{{ editMode ? 'Edit User' : 'Add New User' }}</h2>
+    </div>
+
+    <div class="category-table-wrapper">
+        <form (ngSubmit)="onSubmit()" class="add-form">
+            <div class="form-group">
+                <label for="userName">User Name</label>
+                <input type="text" id="userName" [(ngModel)]="user.name" name="userName"
+                    class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" [(ngModel)]="user.email" name="contactEmail"
+                    class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" [(ngModel)]="user.password" name="password"
+                    class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="role">Role</label>
+                <select id="role" [(ngModel)]="user.role" name="role" class="form-control" required>
+                    <option value="" disabled>Select Role</option>
+                    <option value="ADMIN">ADMIN</option>
+                    <option value="HOTEL_MANAGER">HOTEL_MANAGER</option>
+                    <option value="CUSTOMER">CUSTOMER</option>
+
+                </select>
+            </div>
+
+            <!-- Add or Update Button -->
+            <button type="submit" class="action-btn">Add</button>
+                
+            
+            <!-- Messages -->
+            <div class="message-container">
+                <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+                <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+            </div>
+        </form>
+    </div>
+</div>

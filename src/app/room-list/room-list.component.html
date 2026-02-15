@@ -1,0 +1,40 @@
+<div class="category-list-container">
+    <div class="header">
+    <h2>Rooms</h2>
+    </div>
+    
+    <div *ngIf="!loading">
+        <div *ngIf="rooms.length > 0; else noCategories" class="category-table-wrapper">
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Room Number</th>
+                        <th>Hotel Name</th>
+                        <th>Room Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let room of rooms">
+                        <td>{{ room.id }}</td>
+                        <td>{{ room.roomNumber }}</td>
+                        <td>{{ room.hotelName }}</td>
+                        <td>{{ room.roomTypeName }}</td>
+                        <td>{{ room.status }}</td>
+                        <td>
+                            <button class="action-btn edit-btn" (click)="editRoom(room)" [disabled]="!isAdmin" [ngClass]="{ 'disabled-btn': !isAdmin }">Edit</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <ng-template #noCategories>
+            <div class="not-found">
+                <p>No rooms found.</p>
+            </div>
+        </ng-template>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="category-list-container">
+    <div class="header">
+        <h2>Your Payments</h2>
+    </div>
+
+    <div class="category-table-wrapper">
+        <div class="loading" *ngIf="loading">Loading payments...</div>
+        <table class="category-table" *ngIf="!loading && payments.length > 0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Booking ID</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                    <th>Payment Date</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let payment of payments">
+                    <td>{{ payment.id }}</td>
+                    <td>{{ payment.bookingId }}</td>
+                    <td>{{ payment.amount }}</td>
+                    <td>{{ payment.method }}</td>
+                    <td>{{ payment.status }}</td>
+                    <td>{{ payment.paymentDate }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="not-found" *ngIf="!loading && payments.length === 0">
+            <p>No payments found</p>
+        </div>
+    </div>
+</div>

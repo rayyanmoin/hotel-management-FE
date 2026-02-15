@@ -1,0 +1,123 @@
+<!-- navbar.component.html -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-brand">
+            <a href="/" class="brand-link">Crown Vista </a>
+        </div>
+        <div class="navbar-menu">
+            <ul class="nav-links">
+                <!-- Show these items only when authenticated -->
+                <ng-container >
+                    <li><a href="/" class="nav-link">Home</a></li>
+
+                    <!-- User menu - View for both, Add for ADMIN only -->
+                    <li class="dropdown">
+                        <a class="nav-link dropdown-toggle">User</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="userList" class="dropdown-item">View Users</a></li>
+                            <li>
+                                <a href="addUser" class="dropdown-item">Add User</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Hotel menu - View for both, Add for ADMIN only -->
+                    <li class="dropdown">
+                        <a class="nav-link dropdown-toggle">Hotel</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="assetDetails" class="dropdown-item">View Hotel Details</a></li>
+                            <li><a href="hotelList" class="dropdown-item">View Hotels</a></li>
+                            <li *ngIf="isAdmin()">
+                                <a href="addAssets" class="dropdown-item">Add Hotel</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Room menu - View for both, Add for ADMIN only -->
+                    <li class="dropdown">
+                        <a class="nav-link dropdown-toggle">Room</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="roomList" class="dropdown-item">View Rooms</a></li>
+                            <li *ngIf="isAdmin()">
+                                <a href="addCategory" class="dropdown-item">Add Room</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Room Types menu - View for both, Add for ADMIN only -->
+                    <li class="dropdown">
+                        <a class="nav-link dropdown-toggle">Room Types</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="roomTypeList" class="dropdown-item">View Room Types</a></li>
+                            <li *ngIf="isAdmin()">
+                                <a href="addSupplier" class="dropdown-item">Add Room Type</a>
+                            </li>
+                        </ul>
+                    </li>
+
+
+                    <!-- Bookings menu - View for both, Add for ADMIN only -->
+                    <li class="dropdown">
+                        <a class="nav-link dropdown-toggle">Bookings</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="bookingsList" class="dropdown-item">View Bookings</a></li>
+                            <li *ngIf="isAdmin()">
+                                <a href="addLocation" class="dropdown-item">Add Booking</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
+                        <a class="nav-link dropdown-toggle">Payments</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="paymentsList" class="dropdown-item">View Payments</a></li>
+                            <li *ngIf="isAdmin()">
+                                <a href="addPayment" class="dropdown-item">Add Payment</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Review menu - View for both, Add for ADMIN only -->
+                    <li class="dropdown">
+                        <a class="nav-link dropdown-toggle">Reviews</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="reviewList" class="dropdown-item">View Reviews</a></li>
+                            <li *ngIf="isAdmin()">
+                                <a href="addReview" class="dropdown-item">Add Review</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ng-container>
+
+                <!-- Auth menu - always visible -->
+                <li class="dropdown">
+                    <a class="nav-link dropdown-toggle">
+                        <!-- Use stored icon value instead of calling function -->
+                        <ng-container [ngSwitch]="selectedIcon">
+                            <svg *ngSwitchCase="'user'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <svg *ngSwitchCase="'person'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="8" r="5"></circle>
+                                <path d="M3 21v-2a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v2"></path>
+                            </svg>
+                            <svg *ngSwitchCase="'profile'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path>
+                                <path d="M18 21v-2a6 6 0 0 0-12 0v2"></path>
+                            </svg>
+                        </ng-container>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="navbar-toggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+</nav>

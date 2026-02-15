@@ -1,0 +1,36 @@
+<div class="category-list-container">
+    <div class="header">
+        <h2>Reviews</h2>
+    </div>
+
+    <div class="category-table-wrapper">
+        <div class="loading" *ngIf="loading">Loading reviews...</div>
+        <table class="category-table" *ngIf="!loading && reviews.length > 0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Booking ID</th>
+                    <th>Name</th>
+                    <th>Hotel Name</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let review of reviews">
+                    <td>{{ review.id }}</td>
+                    <td>{{ review.bookingId }}</td>
+                    <td>{{ review.name }}</td>
+                    <td>{{ review.hotelName }}</td>
+                    <td>{{ review.rating }}</td>
+                    <td>{{ review.comment }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="not-found" *ngIf="!loading && reviews.length === 0">
+            <p>No reviews found</p>
+        </div>
+    </div>
+</div>

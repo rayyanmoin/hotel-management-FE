@@ -1,0 +1,42 @@
+<div class="supplier-list-container">
+    <div class="header">
+    <h2>Types Of Rooms</h2>
+    </div>
+
+    <!-- <div *ngIf="loading" class="loading">Loading...</div> -->
+
+    <div *ngIf="!loading">
+        <div *ngIf="roomTypes.length > 0; else noRoomTypes" class="supplier-table-wrapper">
+            <table class="supplier-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Base Price</th>
+                        <th>Amenities</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let roomType of roomTypes">
+                        <td>{{ roomType.id }}</td>
+                        <td>{{ roomType.name }}</td>
+                        <td>{{ roomType.description }}</td>
+                        <td>{{ roomType.basePrice }}</td>
+                        <td>{{ roomType.amenities }}</td>
+                        <td>
+                            <button class="action-btn edit-btn" (click)="editRoomType(roomType)" [disabled]="!isAdmin" [ngClass]="{ 'disabled-btn': !isAdmin }">Edit</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <ng-template #noRoomTypes>
+            <div class="not-found">
+                <p>No room types found.</p>
+            </div>
+        </ng-template>
+    </div>
+</div>

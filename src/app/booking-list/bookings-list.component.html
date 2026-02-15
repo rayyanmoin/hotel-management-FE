@@ -1,0 +1,37 @@
+<div class="category-list-container">
+    <div class="header">
+        <h2>Your Bookings</h2>
+    </div>
+
+    <div class="category-table-wrapper">
+        <div class="loading" *ngIf="loading">Loading bookings...</div>
+        <table class="category-table" *ngIf="!loading && bookings.length > 0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User Name</th>
+                    <th>Room Name</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let booking of bookings">
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.userName }}</td>
+                    <td>{{ booking.roomName }}</td>
+                    <td>{{ booking.checkIn }}</td>
+                    <td>{{ booking.checkOut }}</td>
+                    <td>{{ booking.totalPrice }}</td>
+                    <td>{{ booking.status }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="not-found" *ngIf="!loading && bookings.length === 0">
+            <p>No bookings found</p>
+        </div>
+    </div>
+</div>
